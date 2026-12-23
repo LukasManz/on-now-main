@@ -1,0 +1,31 @@
+// [id, label, sport, gender (m/w/x), size (big/mid/small), feed path, extra query]
+export const LEAGUES=[
+['nfl','NFL','Football','m','big','football/nfl'],
+['cfb','College football','Football','m','big','football/college-football','groups=80'],
+['nba','NBA','Basketball','m','big','basketball/nba'],
+['ncaam',"Men's college basketball",'Basketball','m','big','basketball/mens-college-basketball','groups=50'],
+['wnba','WNBA','Basketball','w','big','basketball/wnba'],
+['ncaaw',"Women's college basketball",'Basketball','w','mid','basketball/womens-college-basketball','groups=50'],
+['mlb','MLB','Baseball','m','big','baseball/mlb'],
+['cbase','College baseball','Baseball','m','small','baseball/college-baseball'],
+['soft','College softball','Softball','w','small','baseball/college-softball'],
+['nhl','NHL','Hockey','m','big','hockey/nhl'],
+['chockey',"Men's college hockey",'Hockey','m','small','hockey/mens-college-hockey'],
+['epl','Premier League','Soccer','m','mid','soccer/eng.1'],
+['ucl','Champions League','Soccer','m','mid','soccer/uefa.champions'],
+['mls','MLS','Soccer','m','mid','soccer/usa.1'],
+['ligamx','Liga MX','Soccer','m','small','soccer/mex.1'],
+['laliga','La Liga','Soccer','m','small','soccer/esp.1'],
+['nwsl','NWSL','Soccer','w','mid','soccer/usa.nwsl'],
+['wsl',"Women's Super League",'Soccer','w','small','soccer/eng.w.1'],
+['uwcl',"Women's Champions League",'Soccer','w','small','soccer/uefa.wchampions'],
+['pga','PGA Tour','Golf','m','mid','golf/pga'],
+['lpga','LPGA','Golf','w','small','golf/lpga'],
+['atp','ATP tennis','Tennis','m','small','tennis/atp'],
+['wta','WTA tennis','Tennis','w','small','tennis/wta'],
+['f1','Formula 1','Racing','x','mid','racing/f1'],
+['nascar','NASCAR Cup','Racing','x','mid','racing/nascar-premier'],
+['ufc','UFC','Fighting','x','mid','mma/ufc'],
+['wvb',"Women's college volleyball",'Volleyball','w','small','volleyball/womens-college-volleyball']
+].map(([id,label,sport,gender,size,path,query])=>({id,label,sport,gender,size,path,query}));
+export const leagueById=new Map(LEAGUES.map(l=>[l.id,l]));

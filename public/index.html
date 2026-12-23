@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Now: live sports on TV</title>
+<link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2310233f%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2211%22%20width%3D%2223%22%20height%3D%2213%22%20rx%3D%223%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2217.5%22%20r%3D%226%22%20fill%3D%22%23c81e28%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2231%22%20width%3D%2242%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%2310233f%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2245%22%20width%3D%2230%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%231f4fd8%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>/* set the theme before first paint */try{const t=JSON.parse(localStorage.getItem('theme'));document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+</head>
+<body>
+<div class="wrap">
+<header><h1>On Now</h1><span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span id="updated" aria-live="polite"></span><button id="refresh" class="icon" type="button" title="Refresh" aria-label="Refresh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button><button id="theme" class="icon" type="button"></button></span></header>
+<div class="bar">
+  <div class="filters">
+    <div id="gender" class="seg" role="group" aria-label="Men's or women's"></div>
+    <div id="watch" class="seg" role="group" aria-label="Where to watch"></div>
+    <select id="league" aria-label="League"></select>
+    <input type="search" id="q" placeholder="Search team or channel" aria-label="Search by team or channel">
+  </div>
+  <div id="sports" class="tabs" role="group" aria-label="Sport"></div>
+</div>
+<p id="status">Loading games…</p>
+<main>
+  <section id="mine" hidden><h2>Your teams</h2><div class="big" id="favs"></div></section>
+  <h2>Live now</h2><div id="live"></div>
+  <h2>Starting in the next 6 hours</h2><div id="next"></div>
+  <section><h2>Final scores</h2><div id="finals"></div><button type="button" id="allfinals" hidden></button></section>
+</main>
+<details><summary>Your favorite teams</summary><div id="favlist" class="favlist"></div></details>
+<details><summary>Card sizes</summary>
+  <div class="sizehead"><p>Pick how much room each league gets. Changes save automatically.</p><button type="button" id="reset">Reset to defaults</button></div>
+  <div id="sizes"></div>
+</details>
+<footer><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="accessibility.html">Accessibility</a> · <a href="contact.html">Contact</a><br>Scores and channels come from ESPN's public but unofficial data feed, using US listings. Check your own guide for local blackouts. For golf, tennis and racing, "live" means play or a session is in progress, which may not match the exact TV window.</footer>
+</div>
+<dialog id="detail" aria-labelledby="dtitle">
+  <div class="dhead"><div><h2 id="dtitle"></h2><p id="dsub"></p></div><button type="button" id="dclose" aria-label="Close">✕</button>
+    <div id="dtabs" class="seg" role="group" aria-label="Stats pages" hidden></div></div>
+  <div id="dbody"></div>
+</dialog>
+<div id="tip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
