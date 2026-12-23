@@ -42,7 +42,7 @@ for(const [key,fav] of Object.entries(state.favs)){
 }
 const isFav=g=>g.teams.some(t=>state.favs[favKey(g,t)]);
 function card(g,size){
-  const big=(size||sizeOf(g.league))==='big';
+  const sz=size||sizeOf(g.league);
   // one tag each for TV and streaming; any extras become "+1" so every header stays one line
   const tag=(list,cls,where)=>{
     if(!list.length)return '';
@@ -51,7 +51,7 @@ function card(g,size){
     return list.length>1?`<button type="button" class="ch more${cls}" aria-expanded="false" aria-label="${where}: ${esc(list.join(', '))}" data-where="${where}" data-list="${esc(JSON.stringify(list))}">${name}<small>+${list.length-1}</small></button>`:`<span class="ch${cls}" title="${where}">${name}</span>`;
   };
   const time=g.start.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-  return `<article class="game ${g.live?'live':''}${g.final?' final':''}${g.close?' close':''}" data-id="${esc(g.id)}">
+  return `<article class="game ${sz} ${g.live?'live':''}${g.final?' final':''}${g.close?' close':''}" data-id="${esc(g.id)}">
   <div class="top"><span class="lg" title="${esc(g.league.label)}">${esc(g.league.label)}</span><span class="tags">${g.final?'':tag(g.ch.tv,'','On TV')+tag(g.ch.streaming,' stream','Streaming')}</span></div>
   ${g.title?`<h3 class="title" style="margin:0">${esc(g.title)}</h3>`:''}
   ${g.teams.map(t=>`<div class="team${g.final&&t.winner?' won':''}" ${t.color?`style="--c:${t.color}"`:''}>
