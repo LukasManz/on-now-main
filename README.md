@@ -2,7 +2,7 @@
 
 A live guide to sports on TV and streaming in the US.
 
-**Live site:** https://on-now-delta.vercel.app/
+**Live site:** https://on-now-sports.vercel.app/
 
 ## Features
 
