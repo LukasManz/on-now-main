@@ -45,3 +45,19 @@ test('uses US Eastern dates',()=>{
   // 03:00 UTC on Jan 2 is still the evening of Jan 1 in New York
   assert.ok(daysToFetch(Date.parse('2026-01-02T03:00Z')).includes('20260101'));
 });
+
+test('parses a soccer game',()=>{
+  const event={id:'1',date:'2026-01-01T00:00Z',competitions:[{id:'1',status:{type:{state:'post'}},
+    competitors:[{homeAway:'home',score:'1',team:{id:'a',displayName:'Home'}},{homeAway:'away',score:'1',team:{id:'b',displayName:'Away'}}]}]};
+  const [game]=parse(leagueById.get('epl'),{events:[event]});
+  assert.equal(game.final,true);
+  assert.deepEqual(game.teams.map(t=>t.name),['Home','Away']);
+});
+
+test('parses an upcoming tennis match',()=>{
+  const event={id:'1',date:'2026-01-01T00:00Z',shortName:'A v B',competitions:[{id:'1',status:{type:{state:'pre'}},date:'2026-01-02T00:00Z'}]};
+  const [game]=parse(leagueById.get('atp'),{events:[event]});
+  assert.equal(game.live,false);
+  assert.equal(game.title,'A v B');
+  assert.deepEqual(game.teams,[]);
+});
