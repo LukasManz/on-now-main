@@ -145,7 +145,7 @@ function render(){
   const now=Date.now();
   const mine=state.games.filter(g=>isFav(g)&&!g.final&&(g.live||g.start>now-18e5)).sort((a,b)=>b.live-a.live||a.start-b.start);
   $('#mine').hidden=!mine.length;
-  $('#favs').innerHTML=mine.map(g=>card(g,g.live?'big':'mid')).join('');
+  $('#favs').innerHTML=mine.map(g=>card(g,g.live?'big':'small')).join('');
   renderFavList();
   renderFinals();
   section($('#live'),state.games.filter(g=>g.live&&!isFav(g)&&matches(g)),'Nothing live matches these filters.');
