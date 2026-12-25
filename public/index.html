@@ -7,11 +7,15 @@
 <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2310233f%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2211%22%20width%3D%2223%22%20height%3D%2213%22%20rx%3D%223%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2217.5%22%20r%3D%226%22%20fill%3D%22%23c81e28%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2231%22%20width%3D%2242%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%2310233f%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2245%22%20width%3D%2230%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%231f4fd8%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#10233f">
+<meta name="apple-mobile-web-app-title" content="On Now">
 <script>/* set the theme before first paint */try{const t=JSON.parse(localStorage.getItem('theme'));document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 </head>
 <body>
 <div class="wrap">
-<header><h1>On Now</h1><span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span id="updated" aria-live="polite"></span><button id="refresh" class="icon" type="button" title="Refresh" aria-label="Refresh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button><button id="theme" class="icon" type="button"></button></span></header>
+<header><h1>On Now</h1><span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span id="updated" aria-live="polite"></span><button id="install" type="button">Install app</button><button id="refresh" class="icon" type="button" title="Refresh" aria-label="Refresh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button><button id="theme" class="icon" type="button"></button></span></header>
 <div class="bar">
   <div class="filters">
     <div id="gender" class="seg" role="group" aria-label="Men's or women's"></div>
@@ -33,12 +37,17 @@
   <div class="sizehead"><p>Pick how much room each league gets. Changes save automatically.</p><button type="button" id="reset">Reset to defaults</button></div>
   <div id="sizes"></div>
 </details>
-<footer><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="accessibility.html">Accessibility</a> · <a href="contact.html">Contact</a><br>Scores and channels come from ESPN's public but unofficial data feed, using US listings. Check your own guide for local blackouts. For golf, tennis and racing, "live" means play or a session is in progress, which may not match the exact TV window.</footer>
+<footer>Scores and channels come from ESPN's public but unofficial data feed, using US listings. Check your own guide for local blackouts. For golf, tennis and racing, "live" means play or a session is in progress, which may not match the exact TV window.</footer>
 </div>
 <dialog id="detail" aria-labelledby="dtitle">
   <div class="dhead"><div><h2 id="dtitle"></h2><p id="dsub"></p></div><button type="button" id="dclose" aria-label="Close">✕</button>
     <div id="dtabs" class="seg" role="group" aria-label="Stats pages" hidden></div></div>
   <div id="dbody"></div>
+</dialog>
+<dialog id="howto" aria-labelledby="htitle">
+  <h2 id="htitle">Install On Now</h2>
+  <ol id="steps"></ol>
+  <form method="dialog"><button>Done</button></form>
 </dialog>
 <div id="tip" hidden></div>
 <script type="module" src="app.js"></script>

@@ -2,7 +2,7 @@
 
 A live guide to sports on TV and streaming in the US.
 
-**Live site:** https://on-now-sports.vercel.app/
+**Live site:** add your link here
 
 ## Features
 
@@ -12,6 +12,7 @@ A live guide to sports on TV and streaming in the US.
 - Close game highlighting, favorite teams, adjustable card sizes
 - Game stats in a tabbed popup
 - Light and dark themes
+- Installable as an app on phones and computers (Progressive Web App)
 
 ## How it works
 

@@ -161,3 +161,8 @@ summary{cursor:pointer;font-weight:600}
 .choice input:focus-visible+span{outline:3px solid var(--blue);outline-offset:1px}
 footer{margin-top:24px;color:var(--soft);font-size:14px;max-width:70ch}
 @media (max-width:600px){.bar{position:static}#q{margin:0;width:100%}h1{font-size:36px}}
+#install[hidden]{display:none}
+#howto{height:fit-content;width:min(380px,calc(100% - 32px));padding:18px 22px}
+#howto h2{margin:0;font-size:26px}
+#howto ol{padding-left:20px}
+#howto li{padding:3px 0}

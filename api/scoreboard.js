@@ -4,12 +4,10 @@ import {parse,daysToFetch,relevant,dedupe} from '../lib/parse.js';
 import {espn} from '../lib/espn.js';
 
 async function leagueGames(league,days){
-  const settled=await Promise.allSettled(days.map(async day=>{
+  const byDay=await Promise.all(days.map(async day=>{
     const query=`dates=${day}&limit=400${league.query?'&'+league.query:''}`;
     return parse(league,await espn(`${league.path}/scoreboard?${query}`));
   }));
-  const byDay=settled.filter(r=>r.status==='fulfilled').map(r=>r.value);
-  if(byDay.length===0)throw new Error(`${league.id}: all dates failed`);
   return dedupe(byDay.flat());
 }
 

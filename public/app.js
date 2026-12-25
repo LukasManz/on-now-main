@@ -42,7 +42,7 @@ for(const [key,fav] of Object.entries(state.favs)){
 }
 const isFav=g=>g.teams.some(t=>state.favs[favKey(g,t)]);
 function card(g,size){
-  const sz=size||sizeOf(g.league);
+  const big=(size||sizeOf(g.league))==='big';
   // one tag each for TV and streaming; any extras become "+1" so every header stays one line
   const tag=(list,cls,where)=>{
     if(!list.length)return '';
@@ -51,10 +51,11 @@ function card(g,size){
     return list.length>1?`<button type="button" class="ch more${cls}" aria-expanded="false" aria-label="${where}: ${esc(list.join(', '))}" data-where="${where}" data-list="${esc(JSON.stringify(list))}">${name}<small>+${list.length-1}</small></button>`:`<span class="ch${cls}" title="${where}">${name}</span>`;
   };
   const time=g.start.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-  return `<article class="game ${sz} ${g.live?'live':''}${g.final?' final':''}${g.close?' close':''}" data-id="${esc(g.id)}">
+  return `<article class="game ${g.live?'live':''}${g.final?' final':''}${g.close?' close':''}" data-id="${esc(g.id)}">
   <div class="top"><span class="lg" title="${esc(g.league.label)}">${esc(g.league.label)}</span><span class="tags">${g.final?'':tag(g.ch.tv,'','On TV')+tag(g.ch.streaming,' stream','Streaming')}</span></div>
   ${g.title?`<h3 class="title" style="margin:0">${esc(g.title)}</h3>`:''}
   ${g.teams.map(t=>`<div class="team${g.final&&t.winner?' won':''}" ${t.color?`style="--c:${t.color}"`:''}>
+    ${t.logo?`<img src="${esc(t.logo)}" alt="" onerror="this.remove()">`:''}
     <span class="nm">${t.rank?`<small>${t.rank}</small> `:''}${esc(t.name)}</span>
     <button type="button" class="star" data-fav="${esc(favKey(g,t))}" data-name="${esc(t.name)}" data-league="${esc(g.league.label)}" aria-pressed="${!!state.favs[favKey(g,t)]}" aria-label="Favorite ${esc(t.name)}" title="Favorite ${esc(t.name)}">${state.favs[favKey(g,t)]?'★':'☆'}</button>
     <span class="num">${g.live||g.final?esc(t.score):''}</span></div>`).join('')}
@@ -145,7 +146,7 @@ function render(){
   const now=Date.now();
   const mine=state.games.filter(g=>isFav(g)&&!g.final&&(g.live||g.start>now-18e5)).sort((a,b)=>b.live-a.live||a.start-b.start);
   $('#mine').hidden=!mine.length;
-  $('#favs').innerHTML=mine.map(g=>card(g,g.live?'big':'small')).join('');
+  $('#favs').innerHTML=mine.map(g=>card(g,'big')).join('');
   renderFavList();
   renderFinals();
   section($('#live'),state.games.filter(g=>g.live&&!isFav(g)&&matches(g)),'Nothing live matches these filters.');
@@ -254,7 +255,7 @@ function leaders(d){
   return cols.some(Boolean)?`<div class="performers">${cols.map(c=>`<div>${c}</div>`).join('')}</div>`:'';
 }
 function hero(sides,live){
-  return `<div class="hero">${sides.map(c=>`<div><span class="hname">${esc(c.team?.displayName)}</span><span class="num">${live||c.winner!=null?esc(c.score??''):''}</span></div>`).join('')}</div>`;
+  return `<div class="hero">${sides.map(c=>{const logo=c.team?.logos?.[0]?.href||c.team?.logo;return `<div>${logo?`<img src="${esc(logo)}" alt="" onerror="this.remove()">`:''}<span class="hname">${esc(c.team?.displayName)}</span><span class="num">${live||c.winner!=null?esc(c.score??''):''}</span></div>`}).join('')}</div>`;
 }
 const playList=plays=>`<ul class="plays">${plays.map(p=>`<li>${esc(p.text||p.shortText||p.type?.text)}<small>${esc([abbr(p.team),p.period?.number?'Period '+p.period.number:'',p.clock?.displayValue,p.awayScore!=null?p.awayScore+' to '+p.homeScore:''].filter(Boolean).join(', '))}</small></li>`).join('')}</ul>`;
 const allPlays=d=>d.scoringPlays?.length?d.scoringPlays:(d.keyEvents||[]).filter(e=>e.scoringPlay);
@@ -360,3 +361,24 @@ $('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 setInterval(load,60000);
 render();load();
+
+// ---- installable app ----
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+// Chrome and Edge can install in one click; other browsers need a couple of manual steps
+let installPrompt;
+const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+$('#install').hidden=installed; // already running as the app
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+addEventListener('appinstalled',()=>{$('#install').hidden=true});
+function installSteps(){
+  const ua=navigator.userAgent;
+  if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return ['Tap the Share button.','Choose Add to Home Screen.','Tap Add.'];
+  if(/Android/.test(ua))return ["Open your browser's menu.",'Choose Install app or Add to Home screen.'];
+  if(/Safari/.test(ua)&&!/Chrome|Chromium|Edg/.test(ua))return ['Open the File menu in Safari.','Choose Add to Dock.','Click Add.'];
+  return ['Look for the install icon at the right of the address bar.',"If there isn't one, try this page in Chrome or Edge."];
+}
+$('#install').onclick=async()=>{
+  if(installPrompt){await installPrompt.prompt();installPrompt=null;return}
+  $('#steps').innerHTML=installSteps().map(t=>`<li>${t}</li>`).join('');
+  $('#howto').showModal();
+};

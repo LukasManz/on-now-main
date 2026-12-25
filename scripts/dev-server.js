@@ -5,7 +5,8 @@ import scoreboard from '../api/scoreboard.js';
 import game from '../api/game.js';
 
 const routes={'/api/scoreboard':scoreboard,'/api/game':game};
-const files={'/':['index.html','text/html'],'/terms.html':['terms.html','text/html'],'/privacy.html':['privacy.html','text/html'],'/accessibility.html':['accessibility.html','text/html'],'/contact.html':['contact.html','text/html'],'/app.js':['app.js','text/javascript'],'/leagues.js':['leagues.js','text/javascript'],'/styles.css':['styles.css','text/css']};
+const files={'/':['index.html','text/html'],'/app.js':['app.js','text/javascript'],'/leagues.js':['leagues.js','text/javascript'],'/styles.css':['styles.css','text/css'],'/sw.js':['sw.js','text/javascript'],'/manifest.webmanifest':['manifest.webmanifest','application/manifest+json'],
+  '/icon-192.png':['icon-192.png','image/png'],'/icon-512.png':['icon-512.png','image/png'],'/icon-maskable.png':['icon-maskable.png','image/png'],'/apple-touch-icon.png':['apple-touch-icon.png','image/png']};
 
 createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost');
