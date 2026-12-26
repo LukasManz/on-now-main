@@ -41,8 +41,7 @@ for(const [key,fav] of Object.entries(state.favs)){
   store.set('favs',state.favs);
 }
 const isFav=g=>g.teams.some(t=>state.favs[favKey(g,t)]);
-function card(g,size){
-  const big=(size||sizeOf(g.league))==='big';
+function card(g){
   // one tag each for TV and streaming; any extras become "+1" so every header stays one line
   const tag=(list,cls,where)=>{
     if(!list.length)return '';
@@ -74,7 +73,7 @@ function renderFinals(){
   // your teams first, then main leagues, then the latest games
   const rank=g=>['big','mid','small'].indexOf(sizeOf(g.league));
   const list=state.games.filter(g=>isRecent(g)&&passes(g)).sort((a,b)=>isFav(b)-isFav(a)||rank(a)-rank(b)||LEAGUES.indexOf(a.league)-LEAGUES.indexOf(b.league)||b.start-a.start);
-  $('#finals').innerHTML=list.length?`<div class="small">${(allFinals?list:list.slice(0,12)).map(g=>card(g,'small')).join('')}</div>`:'<p class="none">No finished games match these filters.</p>';
+  $('#finals').innerHTML=list.length?`<div class="small">${(allFinals?list:list.slice(0,12)).map(g=>card(g)).join('')}</div>`:'<p class="none">No finished games match these filters.</p>';
   $('#allfinals').hidden=list.length<=12;
   $('#allfinals').textContent=allFinals?'Show fewer':`Show all ${list.length}`;
 }
@@ -127,12 +126,14 @@ function leagueMenu(leagues,live){
   el.value=state.league;
   el.classList.toggle('on',state.league!=='all');
 }
+const startsSoon=(g,now)=>g.start>now-18e5&&g.start<=now+216e5;
 function render(){
+  const now=Date.now();
   hideTip();
   chips($('#gender'),[['all','All'],['m',"Men's"],['w',"Women's"]],'gender');
   chips($('#watch'),[['all','TV + streaming'],['tv','TV'],['stream','Streaming']],'watch');
   const live=state.games.filter(g=>g.live&&matches(g,{ignoreSport:true}));
-  const soon=state.games.filter(g=>g.final?isRecent(g)&&passes(g,{ignoreSport:true}):(g.live||(g.start>Date.now()-18e5&&g.start<Date.now()+216e5))&&matches(g,{ignoreSport:true}));
+  const soon=state.games.filter(g=>g.final?isRecent(g)&&passes(g,{ignoreSport:true}):(g.live||startsSoon(g,now))&&matches(g,{ignoreSport:true}));
   const sports=[...new Set(LEAGUES.map(l=>l.sport))].filter(s=>s===state.sport||soon.some(g=>g.league.sport===s));
   const count=n=>n?`<small>${n}</small>`:'';
   chips($('#sports'),[['all','All sports'+count(live.length)]].concat(sports.map(s=>[s,s+count(live.filter(g=>g.league.sport===s).length)])),'sport');
@@ -143,14 +144,14 @@ function render(){
   if(state.loaded&&state.league!=='all'&&!leagues.some(l=>l.id===state.league)){state.league='all';store.set('league','all')}
   leagueMenu(leagues,live);
   if(!state.loaded){$('#live').innerHTML=$('#next').innerHTML='<p class="none">No game data yet.</p>';return}
-  const now=Date.now();
-  const mine=state.games.filter(g=>isFav(g)&&!g.final&&(g.live||g.start>now-18e5)).sort((a,b)=>b.live-a.live||a.start-b.start);
+  const mine=state.games.filter(g=>isFav(g)&&!g.final&&(g.live||startsSoon(g,now))).sort((a,b)=>a.start-b.start);
   $('#mine').hidden=!mine.length;
-  $('#favs').innerHTML=mine.map(g=>card(g,'big')).join('');
+  $('#fav-live').innerHTML=mine.filter(g=>g.live).map(card).join('');
+  $('#fav-next').innerHTML=mine.filter(g=>!g.live).map(card).join('');
   renderFavList();
   renderFinals();
   section($('#live'),state.games.filter(g=>g.live&&!isFav(g)&&matches(g)),'Nothing live matches these filters.');
-  section($('#next'),state.games.filter(g=>!g.live&&!g.final&&!isFav(g)&&g.start>now-18e5&&g.start<now+216e5&&matches(g)),'Nothing starting soon matches these filters.');
+  section($('#next'),state.games.filter(g=>!g.live&&!g.final&&!isFav(g)&&startsSoon(g,now)&&matches(g)),'Nothing starting soon matches these filters.');
 }
 
 // channel list pop-up: opens on hover, tap or keyboard focus
