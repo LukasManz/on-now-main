@@ -27,7 +27,7 @@
 </div>
 <p id="status">Loading games…</p>
 <main>
-  <section id="mine" hidden><h2>Your teams</h2><div class="big" id="favs"></div></section>
+  <section id="mine" hidden><h2>Your teams</h2><div class="big" id="fav-live"></div><div class="small" id="fav-next"></div></section>
   <h2>Live now</h2><div id="live"></div>
   <h2>Starting in the next 6 hours</h2><div id="next"></div>
   <section><h2>Final scores</h2><div id="finals"></div><button type="button" id="allfinals" hidden></button></section>
@@ -37,7 +37,14 @@
   <div class="sizehead"><p>Pick how much room each league gets. Changes save automatically.</p><button type="button" id="reset">Reset to defaults</button></div>
   <div id="sizes"></div>
 </details>
-<footer>Scores and channels come from ESPN's public but unofficial data feed, using US listings. Check your own guide for local blackouts. For golf, tennis and racing, "live" means play or a session is in progress, which may not match the exact TV window.</footer>
+<footer>
+  <nav aria-label="Site information">
+    <a href="accessibility.html">Accessibility</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  Scores and channels come from ESPN's public but unofficial data feed, using US listings. Check your own guide for local blackouts. For golf, tennis and racing, "live" means play or a session is in progress, which may not match the exact TV window.</footer>
 </div>
 <dialog id="detail" aria-labelledby="dtitle">
   <div class="dhead"><div><h2 id="dtitle"></h2><p id="dsub"></p></div><button type="button" id="dclose" aria-label="Close">✕</button>

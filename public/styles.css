@@ -166,3 +166,7 @@ footer{margin-top:24px;color:var(--soft);font-size:14px;max-width:70ch}
 #howto h2{margin:0;font-size:26px}
 #howto ol{padding-left:20px}
 #howto li{padding:3px 0}
+#mine > div:empty{display:none}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:8px}
+footer nav a{display:inline-flex;align-items:center;min-height:32px;font-size:16px;font-weight:600}
+a{color:var(--blue);text-underline-offset:3px}
